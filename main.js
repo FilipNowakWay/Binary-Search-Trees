@@ -25,9 +25,16 @@ class Tree {
     const sortedUnique = [...new Set(array)].sort((a, b) => a - b);
     return sortedUnique;
   }
+
+  includes(value, node = this.root) {
+    if (node === null) return false;
+    if (value === node.data) return true;
+    if (value < node.data) return this.includes(value, node.left);
+    return this.includes(value, node.right);
+  }
 }
 
-const myTree = new Tree([1, 7, 4, 23, 8, 9, 4]);
+const myTree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 
 const prettyPrint = (node, prefix = "", isLeft = true) => {
   if (node === null || node === undefined) {
@@ -39,4 +46,5 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
   prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
 };
 
-prettyPrint(myTree.root);
+// prettyPrint(myTree.root);
+// console.log(myTree.includes(-2045));
